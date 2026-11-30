@@ -1,9 +1,4 @@
-export default function Home() {
-  return (
-    <main className="flex min-h-screen items-center justify-center">
-      <p className="text-muted-foreground">
-        Clone target not yet built. Run <code className="font-mono text-foreground">/clone-website</code> to start.
-      </p>
-    </main>
-  );
-}
+import { notFound } from "next/navigation";
+import { getPage } from "@/lib/pages";
+import { PageContent } from "@/components/sites/vinfastsaigon/content";
+export default function Home() { const page = getPage("/"); if (!page) notFound(); return <PageContent page={page}/>; }
