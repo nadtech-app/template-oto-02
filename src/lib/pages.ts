@@ -1,7 +1,23 @@
-import pages from "@/data/pages.json";
+import fs from "node:fs";
+import path from "node:path";
 
-export type ContentNode = { type: string; text?: string; src?: string; alt?: string; href?: string; label?: string; children?: ContentNode[]; [key: string]: unknown };
-export type SitePage = { path: string; title: string; description: string; image: string; type: string; sections: ContentNode[][]; body: string };
-const all = pages as SitePage[];
-export const allPages = () => all;
-export const getPage = (path: string) => all.find((page) => page.path === path);
+export type SitePage = {
+  path: string;
+  title: string;
+  description: string;
+  image: string;
+  bodyClass: string;
+  pageKey: string;
+  html: string;
+};
+
+const DIR = path.join(process.cwd(), "src/data/pages");
+
+export function allPages(): SitePage[] {
+  return fs.readdirSync(DIR).map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")));
+}
+
+export function getPage(slug: string[] = []): SitePage | undefined {
+  const p = "/" + slug.map(decodeURIComponent).join("/");
+  return allPages().find((x) => x.path === p);
+}
