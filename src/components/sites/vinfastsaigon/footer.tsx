@@ -1,0 +1,5 @@
+import site from "@/data/site.json";
+export function Footer() {
+  const c = site.contact;
+  return <footer className="mt-12 bg-slate-950 text-slate-200"><div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 md:grid-cols-2 lg:grid-cols-4"><div><h2 className="mb-3 text-xl font-semibold text-white">Showroom {site.name}</h2><p>{c.company} – {c.tagline}</p><p className="mt-3">{c.address}</p><a className="mt-2 block" href={`tel:${c.phone}`}>{c.phoneDisplay}</a><a className="mt-1 block" href={`mailto:${c.email}`}>{c.email}</a></div>{site.footer.map(col => <div key={col.title}><h3 className="mb-3 font-semibold text-white">{col.title}</h3><ul className="space-y-2">{col.links.map(link => <li key={link.title}><a className="hover:text-white" href={link.href.replace(/\.html$/, "")}>{link.title}</a></li>)}</ul></div>)}</div><div className="border-t border-white/10 px-5 py-5 text-center text-sm">© {new Date().getFullYear()} {site.name}. Design &amp; development by <a className="font-semibold text-white underline" href="https://nadtech.app/">NAD</a>.</div></footer>;
+}
