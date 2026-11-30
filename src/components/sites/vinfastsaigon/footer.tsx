@@ -1,5 +1,56 @@
 import site from "@/data/site.json";
+
 export function Footer() {
   const c = site.contact;
-  return <footer className="mt-12 bg-slate-950 text-slate-200"><div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 md:grid-cols-2 lg:grid-cols-4"><div><h2 className="mb-3 text-xl font-semibold text-white">Showroom {site.name}</h2><p>{c.company} – {c.tagline}</p><p className="mt-3">{c.address}</p><a className="mt-2 block" href={`tel:${c.phone}`}>{c.phoneDisplay}</a><a className="mt-1 block" href={`mailto:${c.email}`}>{c.email}</a></div>{site.footer.map(col => <div key={col.title}><h3 className="mb-3 font-semibold text-white">{col.title}</h3><ul className="space-y-2">{col.links.map(link => <li key={link.title}><a className="hover:text-white" href={link.href.replace(/\.html$/, "")}>{link.title}</a></li>)}</ul></div>)}</div><div className="border-t border-white/10 px-5 py-5 text-center text-sm">© {new Date().getFullYear()} {site.name}. Design &amp; development by <a className="font-semibold text-white underline" href="https://nadtech.app/">NAD</a>.</div></footer>;
+  const social = [
+    ["Facebook", c.facebook, "fa-facebook-f"],
+    ["Messenger", c.messenger, "fa-facebook-messenger"],
+    ["Zalo", c.zalo, "fa-zalo"],
+  ];
+  return (
+    <>
+      <section className="footer">
+        <div className="container">
+          <div className="row">
+            <div className="col-lg-5">
+              <div className="footer-block">
+                <p className="footer-title">Showroom {site.name}</p>
+                <p><strong>{c.company}</strong> - {c.tagline}</p>
+                <address><strong>Trụ sở:</strong> <a href={c.map} target="_blank" rel="noopener">{c.address}</a></address>
+                <p><i className="fa-solid fa-phone">&nbsp;</i> <a className="footer-hotline" href={`tel:${c.phone}`}>{c.phoneIntl}</a></p>
+                <p><i className="fa-solid fa-envelope">&nbsp;</i> <a className="footer-email" href={`mailto:${c.email}`}>{c.email}</a></p>
+                <ul className="social">
+                  {social.map(([t, href, icon]) => (
+                    <li key={t}><a href={href} title={t} target="_blank" rel="nofollow noopener"><i className={`far ${icon}`}>&nbsp;</i></a></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            {site.footer.map((col) => (
+              <div className={col.col} key={col.title}>
+                <div className="footer-block">
+                  <p className="footer-title">{col.title}</p>
+                  <ul>
+                    {col.links.map((l) => <li key={l.title}><a href={l.href} title={l.title}>{l.title}</a></li>)}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="copyright">
+          <div className="container">
+            <p className="text-center">
+              Copyright© {new Date().getFullYear()} - {site.name}
+              <br />
+              Design &amp; development by <a href={c.website} target="_blank" rel="noopener" title="NAD Technologies">NAD</a> {" · "}<a href="https://maps.app.goo.gl/nGjwQy53cUoebNkU9">Google Maps</a>
+            </p>
+          </div>
+        </div>
+      </section>
+      <div className="back-top" id="back-top">
+        <button className="btn" title="Lên đầu trang"><i className="fa fa-chevron-up"></i></button>
+      </div>
+    </>
+  );
 }
