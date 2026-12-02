@@ -2,22 +2,23 @@ import fs from "node:fs";
 import path from "node:path";
 
 export type SitePage = {
-  path: string;
+  route: string;
   title: string;
   description: string;
-  image: string;
   bodyClass: string;
-  pageKey: string;
   html: string;
+  scripts: string[];
+  inline: string[];
 };
 
-const DIR = path.join(process.cwd(), "src/data/pages");
+const dir = path.join(process.cwd(), "src/data/pages");
 
 export function allPages(): SitePage[] {
-  return fs.readdirSync(DIR).map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")));
+  return fs.readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) as SitePage);
 }
 
+// Source URLs end in .html; JSON route stores them without the extension ("" = home).
 export function getPage(slug: string[] = []): SitePage | undefined {
-  const p = "/" + slug.map(decodeURIComponent).join("/");
-  return allPages().find((x) => x.path === p);
+  const route = slug.join("/").replace(/\.html$/, "");
+  return allPages().find((p) => p.route === route);
 }

@@ -1,0 +1,2 @@
+/* Generated: carries theme svg sizing/colour over to Font Awesome <i> icons. */
+.f-button i[class*="fa-"]{font-size:var(--f-button-svg-height);color:var(--f-button-svg-fill);line-height:1}
